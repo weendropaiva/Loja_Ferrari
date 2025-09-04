@@ -1,23 +1,33 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Dimensions } from "react-native";
+
+const width = Dimensions.get('window').width;
+const height = Dimensions.get('screen').height;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff'
+    backgroundColor: "#000", 
   },
-  scrollView: {
-    flexGrow: 1,
-    width: '100%',
-    padding: 8
+  videoContainer: {
+    backgroundColor: 'black'
+  },
+  video: {
+    zIndex: 1,
+    height: height,
+    width: width,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: "bold",
+    color: "#fff",
   },
   card: {
     backgroundColor: '#c5c5c5',
     borderWidth: 2,
     borderColor: '#3c3c3c',
-    width: 'auto',
     height: 300,
     margin: 8,
-    borderRadius: 20,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden'
@@ -30,6 +40,7 @@ const styles = StyleSheet.create({
   },
   nome: {
     fontSize: 48,
+    color: '#ffffff',
     fontWeight: 'bold',
     textTransform: 'uppercase',
     textAlign: 'center',
