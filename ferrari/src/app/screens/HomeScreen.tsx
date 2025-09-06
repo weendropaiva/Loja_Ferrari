@@ -1,7 +1,8 @@
-// HomeScreen.tsx
+// screens/HomeScreen.tsx
 import React from "react";
-import { ScrollView, View, Text, ImageBackground, ImageRequireSource } from "react-native";
+import { ScrollView, View, Text, ImageBackground, TouchableOpacity, ImageRequireSource } from "react-native";
 import { Video } from "expo-av";
+import { useNavigation } from "@react-navigation/native";
 import styles from "../styles";
 
 // Interface e dados dos carros
@@ -9,16 +10,19 @@ interface ICarCard {
   nome: string;
   img: ImageRequireSource;
   alt: string;
+  page?: string; // página de destino
 }
 
 const carros: ICarCard[] = [
-  { nome: "Historia", img: require("../../../assets/categories/historia.jpg"), alt: "Foto de uma linha cronologica da F80 da Ferrari" },
-  { nome: "Modelos", img: require("../../../assets/categories/modelos.jpg"), alt: "Foto de uma ferrari vermelha de frente" },
-  { nome: "Loja", img: require("../../../assets/categories/loja.jpg"), alt: "Foto de um uma ferrari vermelha e uma ferrari de f1" },
-  { nome: "Lançamentos", img: require("../../../assets/categories/lançamento.avif"), alt: "Foto de lançamentos recentes" },
+  { nome: "Historia", img: require("../../../assets/categories/historia.jpg"), alt: "Foto de uma linha cronologica da F80 da Ferrari", page: "Historia" },
+  { nome: "Modelos", img: require("../../../assets/categories/modelos.jpg"), alt: "Foto de uma ferrari vermelha de frente", page: "Modelos" },
+  { nome: "Loja", img: require("../../../assets/categories/loja.jpg"), alt: "Foto de um uma ferrari vermelha e uma ferrari de f1", page: "Loja" },
+  { nome: "Lançamentos", img: require("../../../assets/categories/lançamentos.avif"), alt: "Foto de lançamentos recentes", page: "Lancamentos" },
 ];
 
 export default function HomeScreen() {
+  const navigation = useNavigation<any>();
+
   return (
     <ScrollView>
       {/* Vídeo */}
@@ -35,7 +39,13 @@ export default function HomeScreen() {
 
       {/* Cards */}
       {carros.map((carro, index) => (
-        <View key={index} style={styles.card}>
+        <TouchableOpacity
+          key={index}
+          style={styles.card}
+          onPress={() => {
+            if (carro.page) navigation.navigate(carro.page);
+          }}
+        >
           <ImageBackground
             source={carro.img}
             resizeMode="cover"
@@ -43,7 +53,7 @@ export default function HomeScreen() {
           >
             <Text style={styles.nome}>{carro.nome}</Text>
           </ImageBackground>
-        </View>
+        </TouchableOpacity>
       ))}
     </ScrollView>
   );

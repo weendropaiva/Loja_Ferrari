@@ -1,20 +1,20 @@
+// App.tsx
 import React, { useState } from "react";
 import { StatusBar, TouchableOpacity, View, Text, Image } from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
 import {
   Appbar,
   BottomNavigation,
-  Provider as PaperProvider,
   Drawer,
   MD3DarkTheme,
+  Provider as PaperProvider,
 } from "react-native-paper";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { NavigationContainer } from "@react-navigation/native";
+
 import styles from "./styles";
-
-import HomeScreen from "./screens/HomeScreen";
-import MainNavigator from "./navegation/MainNavigator";
-
+import MainNavigator from "./navigation/MainNavigator";
+import SettingsScreen from "./screens/SettingsScreen"; // sua tela de configurações
 
 export default function App() {
   const [index, setIndex] = useState(0);
@@ -26,8 +26,8 @@ export default function App() {
   ];
 
   const renderScene = BottomNavigation.SceneMap({
-    home: HomeScreen,
-    settings: MainNavigator, // agora é um stack
+    home: MainNavigator, // stack da HomeScreen e páginas dos cards
+    settings: SettingsScreen,
   });
 
   const _handleSearch = () => console.log("Searching");
