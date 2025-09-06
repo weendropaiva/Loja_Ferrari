@@ -1,4 +1,3 @@
-// App.tsx
 import React, { useState } from "react";
 import { StatusBar, TouchableOpacity, View, Text, Image } from "react-native";
 import { SafeAreaView, SafeAreaProvider } from "react-native-safe-area-context";
@@ -10,11 +9,12 @@ import {
   MD3DarkTheme,
 } from "react-native-paper";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
-import styles from "./styles"; // ✅ caminho corrigido
-
+import { NavigationContainer } from "@react-navigation/native";
+import styles from "./styles";
 
 import HomeScreen from "./screens/HomeScreen";
-import SettingsScreen from "./screens/SettingsScreen";
+import MainNavigator from "./navegation/MainNavigator";
+
 
 export default function App() {
   const [index, setIndex] = useState(0);
@@ -27,7 +27,7 @@ export default function App() {
 
   const renderScene = BottomNavigation.SceneMap({
     home: HomeScreen,
-    settings: SettingsScreen,
+    settings: MainNavigator, // agora é um stack
   });
 
   const _handleSearch = () => console.log("Searching");
@@ -35,75 +35,74 @@ export default function App() {
   return (
     <PaperProvider theme={MD3DarkTheme}>
       <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1 }}>
-          {/* Appbar */}
-          <Appbar.Header style={{ backgroundColor: "#121212" }}>
-            {/* Botão hambúrguer */}
-            <TouchableOpacity
-              onPress={() => setDrawerOpen(!drawerOpen)}
-              style={styles.menuButton}
-            >
-              <MaterialCommunityIcons name="menu" size={28} color="#fff" />
-            </TouchableOpacity>
+        <NavigationContainer>
+          <SafeAreaView style={{ flex: 1 }}>
+            {/* Appbar */}
+            <Appbar.Header style={{ backgroundColor: "#121212" }}>
+              <TouchableOpacity
+                onPress={() => setDrawerOpen(!drawerOpen)}
+                style={styles.menuButton}
+              >
+                <MaterialCommunityIcons name="menu" size={28} color="#fff" />
+              </TouchableOpacity>
 
-            {/* Logo + Nome */}
-            <View
-              style={{
-                flex: 1,
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <Image
-                source={require("../../assets/categories/logo.png")}
-                style={{ width: 32, height: 32, marginRight: 8 }}
-              />
-              <Text style={{ color: "#fff", fontSize: 20, fontWeight: "bold" }}>
-                Ferrari
-              </Text>
-            </View>
-
-            {/* Busca */}
-            <Appbar.Action icon="magnify" onPress={_handleSearch} />
-          </Appbar.Header>
-
-          {/* Drawer lateral */}
-          {drawerOpen && (
-            <View style={styles.drawer}>
-              <Drawer.Section>
-                <Drawer.Item
-                  label="Home"
-                  active={index === 0}
-                  onPress={() => {
-                    setIndex(0);
-                    setDrawerOpen(false);
-                  }}
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <Image
+                  source={require("../../assets/categories/logo.png")}
+                  style={{ width: 32, height: 32, marginRight: 8 }}
                 />
-                <Drawer.Item
-                  label="Configurações"
-                  active={index === 1}
-                  onPress={() => {
-                    setIndex(1);
-                    setDrawerOpen(false);
-                  }}
-                />
-              </Drawer.Section>
-            </View>
-          )}
+                <Text style={{ color: "#fff", fontSize: 20, fontWeight: "bold" }}>
+                  Ferrari
+                </Text>
+              </View>
 
-          {/* Bottom Navigation */}
-          <BottomNavigation
-            navigationState={{ index, routes }}
-            onIndexChange={setIndex}
-            renderScene={renderScene}
-            barStyle={{ backgroundColor: "#121212" }}
-            activeColor="#ffffff"
-            inactiveColor="#888888"
-          />
+              <Appbar.Action icon="magnify" onPress={_handleSearch} />
+            </Appbar.Header>
 
-          <StatusBar style="auto" />
-        </SafeAreaView>
+            {/* Drawer lateral */}
+            {drawerOpen && (
+              <View style={styles.drawer}>
+                <Drawer.Section>
+                  <Drawer.Item
+                    label="Home"
+                    active={index === 0}
+                    onPress={() => {
+                      setIndex(0);
+                      setDrawerOpen(false);
+                    }}
+                  />
+                  <Drawer.Item
+                    label="Configurações"
+                    active={index === 1}
+                    onPress={() => {
+                      setIndex(1);
+                      setDrawerOpen(false);
+                    }}
+                  />
+                </Drawer.Section>
+              </View>
+            )}
+
+            {/* Bottom Navigation */}
+            <BottomNavigation
+              navigationState={{ index, routes }}
+              onIndexChange={setIndex}
+              renderScene={renderScene}
+              barStyle={{ backgroundColor: "#121212" }}
+              activeColor="#ffffff"
+              inactiveColor="#888888"
+            />
+
+            <StatusBar style="auto" />
+          </SafeAreaView>
+        </NavigationContainer>
       </SafeAreaProvider>
     </PaperProvider>
   );
