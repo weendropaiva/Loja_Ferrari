@@ -1,6 +1,6 @@
 // screens/Loja.page.tsx
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Image, FlatList, Dimensions } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Image, FlatList, Dimensions, ScrollView } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useNavigation } from "@react-navigation/native";
 
@@ -19,7 +19,7 @@ export default function LojaPage() {
   const { width } = Dimensions.get("window");
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <TouchableOpacity
         style={styles.backButton}
         onPress={() => navigation.goBack()}
@@ -29,6 +29,10 @@ export default function LojaPage() {
       </TouchableOpacity>
 
       <Text style={styles.title}>Lojas Icônicas da Ferrari</Text>
+
+      <Text style={styles.description}>
+        Explore algumas das lojas mais icônicas da Ferrari pelo mundo. Cada loja proporciona uma experiência única, refletindo luxo, inovação e a paixão pelos carros mais desejados do planeta.
+      </Text>
 
       <FlatList
         data={lojas}
@@ -45,7 +49,14 @@ export default function LojaPage() {
           </View>
         )}
       />
-    </View>
+
+      <View style={styles.destaques}>
+        <Text style={styles.subtitle}>Destaques</Text>
+        <Text style={styles.text}>• Maranello: sede histórica da Ferrari.</Text>
+        <Text style={styles.text}>• Beverly Hills: loja icônica no coração da Califórnia.</Text>
+        <Text style={styles.text}>• Dubai: luxo e inovação em pleno Oriente Médio.</Text>
+      </View>
+    </ScrollView>
   );
 }
 
@@ -54,8 +65,12 @@ const styles = StyleSheet.create({
   backButton: { flexDirection: "row", alignItems: "center", marginBottom: 20 },
   backText: { marginLeft: 8, fontSize: 18, fontWeight: "bold" },
   title: { fontSize: 24, fontWeight: "bold", textAlign: "center", marginBottom: 10 },
+  description: { fontSize: 16, textAlign: "center", marginBottom: 20 },
   card: { backgroundColor: "#000", borderRadius: 15, marginHorizontal: 10, alignItems: "center", padding: 10 },
   image: { width: "100%", height: 200, borderRadius: 10, marginBottom: 10 },
   lojaNome: { fontSize: 20, fontWeight: "bold", color: "#ff0000" },
   lojaCidade: { fontSize: 16, color: "#fff" },
+  destaques: { marginTop: 20 },
+  subtitle: { fontSize: 20, fontWeight: "bold", marginBottom: 10 },
+  text: { fontSize: 16, marginBottom: 5 },
 });
