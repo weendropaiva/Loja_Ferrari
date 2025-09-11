@@ -11,7 +11,7 @@ import {
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useNavigation } from "@react-navigation/native";
 
-// 📌 Importando imagens
+
 const imgF50 = require("../../../assets/historiaimagens/ferrari-f50.jpg");
 const imgF1 = require("../../../assets/historiaimagens/f1.jpeg");
 const imgLogo = require("../../../assets/categories/logo.png");

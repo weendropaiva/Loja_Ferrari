@@ -12,13 +12,13 @@ export default function LojaPage() {
       {/* Botão de voltar */}
       <TouchableOpacity
         style={styles.backButton}
-        onPress={() => navigation.goBack()} // volta para a HomeScreen
+        onPress={() => navigation.goBack()} 
       >
         <MaterialCommunityIcons name="arrow-left" size={28} color="#000" />
         <Text style={styles.backText}>Voltar</Text>
       </TouchableOpacity>
 
-      {/* Conteúdo da página */}
+      
       <Text style={styles.text}>Página Loja</Text>
     </View>
   );
