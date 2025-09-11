@@ -1,6 +1,5 @@
-// screens/Modelos.page.tsx
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, FlatList, Image } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image } from "react-native";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import { useNavigation } from "@react-navigation/native";
 
@@ -27,20 +26,17 @@ export default function ModelosPage() {
         <Text style={styles.backText}>Voltar</Text>
       </TouchableOpacity>
 
-      <FlatList
-        data={modelos}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }) => (
-          <View style={styles.card}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {modelos.map((item, index) => (
+          <View key={index} style={styles.card}>
             <Image source={item.imagem} style={styles.image} />
             <Text style={styles.nome}>{item.nome}</Text>
             <Text style={styles.info}>Potência: {item.potencia}</Text>
             <Text style={styles.info}>Categoria: {item.categoria}</Text>
             <Text style={styles.info}>Público: {item.publico}</Text>
           </View>
-        )}
-        showsVerticalScrollIndicator={false}
-      />
+        ))}
+      </ScrollView>
     </View>
   );
 }
