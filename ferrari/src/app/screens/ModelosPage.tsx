@@ -17,6 +17,11 @@ export default function ModelosPage() {
     { nome: "Ferrari SF90 Stradale", potencia: "1000 cv", categoria: "Híbrido superesportivo", publico: "Fãs de tecnologia", imagem: require("../../../assets/modelos/sf90.jpg") },
     { nome: "Ferrari Portofino", potencia: "600 cv", categoria: "Conversível GT", publico: "Quem busca estilo e conforto", imagem: require("../../../assets/modelos/portofino.webp") },
     { nome: "Ferrari Roma", potencia: "620 cv", categoria: "Coupé elegante", publico: "Quem deseja sofisticação moderna", imagem: require("../../../assets/modelos/roma.jpg") },
+    { nome: "Ferrari 250 GTO", potencia: "300 cv", categoria: "Clássico colecionável", publico: "Colecionadores milionários", imagem: require("../../../assets/modelos/250gto.jpg") },
+    { nome: "Ferrari Dino 246 GT", potencia: "195 cv", categoria: "Clássico esportivo", publico: "Amantes de clássicos", imagem: require("../../../assets/modelos/dino.webp") },
+    { nome: "Ferrari California T", potencia: "560 cv", categoria: "Conversível GT", publico: "Quem gosta de conforto e esportividade", imagem: require("../../../assets/modelos/california.webp") },
+    { nome: "Ferrari Monza SP1", potencia: "810 cv", categoria: "Exclusivo Hiperesportivo", publico: "Colecionadores exclusivos", imagem: require("../../../assets/modelos/monza.jpg") },
+    { nome: "Ferrari 599 GTO", potencia: "670 cv", categoria: "Superesportivo", publico: "Fãs de track days", imagem: require("../../../assets/modelos/599.jpg") },
   ];
 
   return (
